@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixing multiline slash-command handling — Han Woojin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .article { max-width: 780px; }
+    .article h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1; letter-spacing: -.055em; margin: 0 0 24px; }
+    .article p, .article li { color: #4d4d4d; font-size: 18px; line-height: 1.78; }
+    .article h2 { margin-top: 42px; font-size: 28px; letter-spacing: -.035em; }
+    .article a { color: #0a72ef; }
+    .back { display:inline-flex; margin-bottom: 34px; color:#5f6368; font-size:14px; }
+    code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .92em; background:#f5f5f5; padding: 2px 5px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">WJ</span><span>Han Woojin</span></a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#notes">Notes</a><a class="nav-button" href="https://github.com/realkoreanbeef">GitHub</a></nav>
+  </header>
+  <main class="section article">
+    <a class="back" href="../index.html#notes">← Back to notes</a>
+    <p class="eyebrow">Open source · TypeScript · tests · 2026-05-12</p>
+    <h1>Fixing multiline slash-command handling in reward parsing</h1>
+    <p>
+      I worked on a small parsing issue in <a href="https://github.com/ubiquity-os-marketplace/text-conversation-rewards">ubiquity-os-marketplace/text-conversation-rewards</a>. The problem was narrow but easy to miss: slash commands could span multiple lines, and the reward parser needed to ignore command-only content instead of treating it as meaningful comment text.
+    </p>
+    <h2>What I changed</h2>
+    <p>
+      The fix removes slash-command blocks from comment text before reward evaluation. It covers cases like <code>/ask</code> followed by blank lines and additional command text, while preserving useful content that appears before a command and avoiding false positives for inline slash mentions.
+    </p>
+    <h2>How I checked it</h2>
+    <p>
+      I added regression coverage around multiline commands and ran both targeted and full project checks:
+    </p>
+    <ul>
+      <li><code>bun x prettier --check src/parser/data-purge-module.ts tests/purging.test.ts</code></li>
+      <li><code>bun x eslint src/parser/data-purge-module.ts tests/purging.test.ts</code></li>
+      <li><code>bun x jest tests/purging.test.ts --runInBand</code></li>
+      <li><code>bun run build</code></li>
+      <li><code>bun run jest:test --runInBand</code> — 25 suites and 156 tests passed</li>
+    </ul>
+    <h2>What I learned</h2>
+    <p>
+      Parser fixes are mostly about boundaries. The implementation matters, but the test cases matter more: command-only comments, useful text before a command, and ordinary inline slash usage all need to be separated. Without those examples, it is too easy to fix one case and quietly break another.
+    </p>
+    <p>
+      Branch: <a href="https://github.com/realkoreanbeef/text-conversation-rewards/tree/fix/242-multiline-slash-command-purge">fix/242-multiline-slash-command-purge</a><br>
+      Compare: <a href="https://github.com/ubiquity-os-marketplace/text-conversation-rewards/compare/development...realkoreanbeef:text-conversation-rewards:fix/242-multiline-slash-command-purge">open upstream compare</a>
+    </p>
+  </main>
+  <footer><span>© 2026 Han Woojin</span><span>Plain HTML/CSS portfolio</span></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How I triage a small open-source issue — Han Woojin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .article { max-width: 760px; }
+    .article h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1; letter-spacing: -.055em; margin: 0 0 24px; }
+    .article p, .article li { color: #4d4d4d; font-size: 18px; line-height: 1.78; }
+    .article h2 { margin-top: 42px; font-size: 28px; letter-spacing: -.035em; }
+    .article a { color: #0a72ef; }
+    .back { display:inline-flex; margin-bottom: 34px; color:#5f6368; font-size:14px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">WJ</span><span>Han Woojin</span></a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#notes">Notes</a><a class="nav-button" href="https://github.com/realkoreanbeef">GitHub</a></nav>
+  </header>
+  <main class="section article">
+    <a class="back" href="../index.html#notes">← Back to notes</a>
+    <p class="eyebrow">Open source · process · 2026-05-12</p>
+    <h1>How I triage a small open-source issue</h1>
+    <p>
+      I do not pick issues only because they look easy. A small-looking issue can still be a bad use of time if the repository is inactive, the reproduction path is unclear, or the expected behavior is mostly opinion.
+    </p>
+    <p>
+      My first pass is simple: check recent commits, open pull requests, maintainer replies, test setup, and whether the issue has a concrete definition of done. If any of those are missing, I either ask a clarifying question or move on.
+    </p>
+    <h2>What I look for</h2>
+    <ul>
+      <li>A recent commit or maintainer response, ideally within the last few months.</li>
+      <li>A bug report with enough context to reproduce or write a narrow test.</li>
+      <li>A code path that can be changed without redesigning the project.</li>
+      <li>Existing tests, or at least a command that proves the project still runs.</li>
+    </ul>
+    <h2>What I avoid</h2>
+    <p>
+      I usually avoid stale repositories, issues with several ignored pull requests, and tasks where the requested change is more product direction than code. Those can be useful discussions, but they are not good first contributions.
+    </p>
+    <h2>The rule I keep coming back to</h2>
+    <p>
+      A good contribution should make the maintainer's job easier. That means a small diff, a clear test or verification step, and a pull request description that explains the reason for the change without overselling it.
+    </p>
+  </main>
+  <footer><span>© 2026 Han Woojin</span><span>Plain HTML/CSS portfolio</span></footer>
+</body>
+</html>

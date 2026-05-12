@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="한우진 — backend and automation developer. Practical notes on APIs, tooling, and open-source maintenance." />
+  <title>한우진 — Backend & Automation Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="home">
+      <span class="brand-mark">WJ</span>
+      <span>Han Woojin</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-button" href="https://github.com/realkoreanbeef">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="eyebrow">Seoul · backend · automation · open source</div>
+      <h1>I build small, reliable systems that make repeated work disappear.</h1>
+      <p class="hero-copy">
+        Backend and automation developer focused on clean APIs, careful maintenance,
+        and practical developer tooling. I like work that leaves a codebase easier to understand than I found it.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#work">View work</a>
+        <a class="button secondary" href="#notes">Read notes</a>
+      </div>
+    </section>
+
+    <section class="section grid-section" id="work">
+      <div class="section-heading">
+        <p class="eyebrow">Selected focus</p>
+        <h2>What I work on</h2>
+        <p>
+          I prefer scoped problems with measurable outcomes: tests that explain behavior,
+          scripts that remove manual steps, and small fixes that make maintenance less fragile.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-kicker">01 · APIs</span>
+          <h3>Backend interfaces</h3>
+          <p>Designing endpoints, validating edge cases, and keeping data flow explicit enough for other people to extend.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">02 · Automation</span>
+          <h3>Operational tooling</h3>
+          <p>Turning repeated checks, deployment chores, and data cleanup into scripts or services that fail loudly and recover cleanly.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">03 · OSS</span>
+          <h3>Maintenance-minded fixes</h3>
+          <p>Reading issue context before coding, keeping pull requests small, and documenting the tradeoffs behind each change.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="section-heading narrow">
+        <p class="eyebrow">Process</p>
+        <h2>How I approach a fix</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span>1</span>
+          <div>
+            <h3>Reproduce first</h3>
+            <p>Confirm the behavior locally or through a failing test before touching implementation code.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span>2</span>
+          <div>
+            <h3>Change the smallest surface</h3>
+            <p>Prefer focused patches over broad rewrites. If a larger cleanup is needed, separate it from the fix.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span>3</span>
+          <div>
+            <h3>Leave a trail</h3>
+            <p>Write down what failed, what changed, and what I would check next time. Future readers should not have to reverse-engineer the decision.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="section-heading">
+        <p class="eyebrow">Notes</p>
+        <h2>Open-source work log</h2>
+        <p>
+          Short writeups about issues I worked on: what was broken, how I narrowed it down,
+          and what I learned from the codebase. The goal is to make the work inspectable, not to make it sound bigger than it was.
+        </p>
+      </div>
+      <div class="post-list">
+        <a class="post-card" href="./posts/text-conversation-rewards-242.html">
+          <span class="post-date">2026-05-12</span>
+          <h3>Fixing multiline slash-command handling</h3>
+          <p>Notes from a TypeScript parser fix: command-only content, regression tests, and keeping the diff small.</p>
+        </a>
+        <a class="post-card" href="./posts/oss-triage-notes.html">
+          <span class="post-date">2026-05-12</span>
+          <h3>How I triage a small open-source issue</h3>
+          <p>A practical checklist I use before deciding whether an issue is worth picking up.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Open to backend, automation, and maintenance-heavy work.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/realkoreanbeef">GitHub</a>
+        <a href="https://github.com/realkoreanbeef?tab=repositories">Repositories</a>
+        <a href="https://github.com/realkoreanbeef/portfolio">Source</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Han Woojin</span>
+    <span>Built with plain HTML and CSS.</span>
+  </footer>
+</body>
+</html>
