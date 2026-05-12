@@ -14,6 +14,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  overflow-x: hidden;
   font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--text);
   background: radial-gradient(circle at top right, rgba(10,114,239,.08), transparent 34rem), var(--bg);
@@ -63,11 +64,50 @@ nav a:hover { color: var(--text); }
 }
 
 .section {
-  width: min(1120px, calc(100% - 40px));
+  width: min(1120px, calc(100vw - 40px));
   margin: 0 auto;
   padding: 86px 0;
 }
-.hero { padding-top: 126px; padding-bottom: 104px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+  padding-top: 96px;
+  padding-bottom: 84px;
+}
+.hero-content { min-width: 0; }
+.hero-portrait {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  align-self: stretch;
+  min-height: 440px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(10,114,239,.10), rgba(255,255,255,.18) 48%, rgba(0,0,0,.045));
+  box-shadow: rgba(0,0,0,.10) 0 0 0 1px, rgba(0,0,0,.12) 0 30px 70px -45px;
+}
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: auto 10% 8% 14%;
+  height: 22%;
+  border-radius: 999px;
+  background: rgba(10,114,239,.12);
+  filter: blur(22px);
+}
+.hero-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(118%, 430px);
+  max-width: none;
+  height: auto;
+  margin-bottom: -2px;
+  filter: drop-shadow(0 28px 36px rgba(0,0,0,.18));
+}
 .eyebrow {
   margin: 0 0 18px;
   font-family: 'Geist Mono', ui-monospace, monospace;
@@ -212,10 +252,33 @@ footer {
 @media (max-width: 780px) {
   .site-header { align-items: flex-start; gap: 14px; flex-direction: column; }
   nav { gap: 12px; flex-wrap: wrap; }
-  .hero { padding-top: 72px; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 72px;
+  }
+  .hero-portrait {
+    justify-self: center;
+    width: min(100%, 340px);
+    min-height: 360px;
+  }
+  .hero-portrait img {
+    width: min(108%, 370px);
+  }
   .section { padding: 58px 0; }
   .section-heading, .contact { grid-template-columns: 1fr; }
   .card-grid, .timeline, .post-list { grid-template-columns: 1fr; }
-  .hero h1 { letter-spacing: -.045em; }
+  .hero h1 { letter-spacing: -.045em; font-size: clamp(38px, 11vw, 44px); }
   footer { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .section { width: calc(100vw - 48px); }
+  .hero h1 { font-size: clamp(34px, 9.8vw, 40px); line-height: 1; }
+  .hero-copy { font-size: 17px; line-height: 1.6; }
+  .hero-portrait {
+    width: min(100%, 318px);
+    min-height: 338px;
+    border-radius: 24px;
+  }
+  .hero-portrait img { width: min(106%, 342px); }
 }
