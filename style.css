@@ -42,11 +42,16 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  color: #fff;
-  background: #171717;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: rgba(0,0,0,.12) 0 0 0 1px, rgba(0,0,0,.08) 0 6px 16px -12px;
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 nav a { font-size: 14px; font-weight: 500; color: #444; }
 nav a:hover { color: var(--text); }
